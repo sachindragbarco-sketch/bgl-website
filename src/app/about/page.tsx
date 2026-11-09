@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHero } from '@/components/sections/PageHero';
-import { Approach } from '@/components/sections/Approach';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { about, isVisible } from '@/content/site';
+import { about, approach, isVisible, seo } from '@/content/site';
+import Link from 'next/link';
 import { BlurWords } from '@/components/Motion';
 
 export const metadata: Metadata = {
-  title: 'About BGL',
-  description: 'Barco Global Logistics (Pvt) Ltd helps businesses plan how their goods move, compare the options and coordinate the details.',
+  title: { absolute: seo.about.title },
+  description: seo.about.description,
   alternates: { canonical: '/about' },
 };
 
@@ -17,6 +17,21 @@ export default function AboutPage() {
   return (
     <>
       <PageHero title={about.title} intro={about.intro} image={about.image} />
+      {about.facts.length > 0 && (
+        <section className="border-b border-line bg-mist/60 py-10" aria-labelledby="facts-title">
+          <div className="container-x">
+            <h2 id="facts-title" className="text-title text-indigo">BGL at a glance</h2>
+            <dl className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {about.facts.map((f) => (
+                <div key={f.label} data-reveal="rise">
+                  <dt className="text-[0.82rem] font-semibold uppercase tracking-[0.08em] text-slate">{f.label}</dt>
+                  <dd className="mt-1 font-display text-[1.15rem] text-ink">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
       <section className="relative overflow-hidden py-16 md:py-24" aria-label="About the company">
         <div aria-hidden="true" data-parallax="-0.12" className="pointer-events-none absolute -right-32 top-0">
           <div className="bloom bloom-drift h-96 w-96 bg-cyan/15" />
@@ -46,7 +61,16 @@ export default function AboutPage() {
           </dl>
         </div>
       </section>
-      <Approach />
+      {isVisible(approach) && (
+        <section className="py-14 md:py-16" aria-label="Our approach">
+          <div className="container-x" data-reveal="rise">
+            <p className="max-w-3xl text-lead text-ink">{approach.summary}</p>
+            <Link href="/#approach-title" className="link-underline mt-3 inline-flex min-h-11 items-center font-medium text-blue hover:text-indigo">
+              See the three steps
+            </Link>
+          </div>
+        </section>
+      )}
       <FinalCta />
     </>
   );

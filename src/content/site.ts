@@ -18,7 +18,47 @@ export const company = {
   shortName: 'BGL',
   name: 'Barco Global Logistics',
   description:
-    'Barco Global Logistics plans and coordinates freight for importers, exporters and overseas forwarding partners.',
+    'Barco Global Logistics provides ocean freight, air freight, customs coordination, land transport and logistics solutions for importers, exporters and forwarding partners in Sri Lanka.',
+};
+
+/**
+ * Search titles and descriptions per page. Titles are used as-is (no
+ * "| Barco Global Logistics" suffix), so each one carries its own brand.
+ */
+export const seo = {
+  home: {
+    title: 'Barco Global Logistics | Freight Forwarding & Logistics in Sri Lanka',
+    description: company.description,
+  },
+  about: {
+    title: 'About Barco Global Logistics | Freight Forwarder in Sri Lanka',
+    description:
+      'Learn about Barco Global Logistics, a Sri Lankan freight forwarding and logistics company supporting importers, exporters and overseas forwarding partners.',
+  },
+  services: {
+    title: 'Freight & Logistics Services in Sri Lanka | BGL',
+    description:
+      'Explore BGL’s ocean freight, air freight, customs coordination, land transport and logistics support for businesses moving cargo to and from Sri Lanka.',
+  },
+  industries: {
+    title: 'Sectors We Can Support | Barco Global Logistics',
+    description:
+      'Examples of the sectors Barco Global Logistics can support, from apparel and food to industrial equipment and automotive parts, moving cargo to and from Sri Lanka.',
+  },
+  network: {
+    title: 'Global Network & Freight Forwarding Partnerships | BGL',
+    description:
+      'Connect with Barco Global Logistics for freight-forwarding partnerships and international cargo coordination through Sri Lanka.',
+  },
+  contact: {
+    title: 'Contact & Request a Quote | Barco Global Logistics',
+    description:
+      'Request a freight quote, ask a question or start a partnership conversation with Barco Global Logistics in Sri Lanka.',
+  },
+  privacy: {
+    title: 'Privacy Notice | Barco Global Logistics',
+    description: 'How Barco Global Logistics uses the information you share through this website.',
+  },
 };
 
 /**
@@ -127,6 +167,10 @@ export type Service = {
   goodFor: string[];
   questions: string[];
   image: ImageRef;
+  /** Closing call to action, specific to the service. */
+  cta: { title: string; body: string; label: string };
+  seoTitle: string;
+  seoDescription: string;
 };
 
 export const services: Service[] = [
@@ -138,7 +182,7 @@ export const services: Service[] = [
     summary:
       'Full container and shared container shipments, planned around your cargo, schedule and budget.',
     intro:
-      'Sea freight is usually the most economical way to move larger volumes. We help you choose between a full container and shared space, then coordinate the booking and the handovers on either side of the voyage.',
+      'Sea freight is often a cost-effective option for moving larger cargo volumes. We help you choose between a full container and shared space, then coordinate the booking and the handovers on either side of the voyage.',
     includes: [
       'Full container load (FCL) and less than container load (LCL) bookings',
       'Advice on container type, consolidation and sailing options',
@@ -152,6 +196,14 @@ export const services: Service[] = [
       'When will it be ready, and when must it arrive?',
     ],
     image: images.portShip,
+    cta: {
+      title: 'Planning a sea shipment?',
+      body: 'Tell us the cargo, the volume and the route. We will compare FCL and LCL options and come back to you.',
+      label: 'Discuss an ocean shipment',
+    },
+    seoTitle: 'Ocean Freight Sri Lanka | FCL & LCL | BGL',
+    seoDescription:
+      'Ocean freight options for FCL and LCL cargo, coordinated around your route, timing and shipment requirements.',
   },
   {
     slug: 'air-freight',
@@ -159,7 +211,7 @@ export const services: Service[] = [
     icon: 'plane',
     title: 'Air freight',
     summary:
-      'For time-sensitive or high-value cargo, with options matched to how urgent the shipment is.',
+      'For urgent, time-sensitive or higher-value cargo, with options matched to how urgent the shipment is.',
     intro:
       'When time is the priority, air freight shortens the journey. We compare routings and service levels so you can balance speed against cost, and coordinate collection, handover and delivery.',
     includes: [
@@ -168,13 +220,21 @@ export const services: Service[] = [
       'Guidance on packing, labelling and dimensions',
       'Coordination of collection and final delivery',
     ],
-    goodFor: ['Urgent replenishment and samples', 'High-value or perishable goods', 'Small, time-critical consignments'],
+    goodFor: ['Urgent replenishment and samples', 'Higher-value consignments', 'Small, time-critical consignments'],
     questions: [
       'What are the weight and dimensions of the cargo?',
       'Is there a delivery deadline?',
-      'Does the cargo need special handling?',
+      'Is there anything about the cargo or its packing we should know?',
     ],
     image: images.air,
+    cta: {
+      title: 'Need cargo moved quickly?',
+      body: 'Share the weight, dimensions and deadline. We will compare routings and service levels for you.',
+      label: 'Discuss an air shipment',
+    },
+    seoTitle: 'Air Freight Sri Lanka | BGL',
+    seoDescription:
+      'Air freight options for time-sensitive cargo, with routing and service levels matched to your delivery priorities.',
   },
   {
     slug: 'customs-clearance',
@@ -189,7 +249,7 @@ export const services: Service[] = [
       'Review of commercial invoices, packing lists and permits',
       'Preparation of import and export documentation',
       'Coordination of the clearance process',
-      'Guidance on the information authorities are likely to request',
+      'Guidance on information commonly required for the clearance process',
     ],
     goodFor: ['First-time importers and exporters', 'Shipments with permits or special requirements', 'Businesses that want one point of contact'],
     questions: [
@@ -198,6 +258,14 @@ export const services: Service[] = [
       'Do you already have the commercial documents?',
     ],
     image: images.officePlanning,
+    cta: {
+      title: 'Questions about your paperwork?',
+      body: 'Tell us the product, the country and the documents you already have. We will tell you what else is needed.',
+      label: 'Discuss your documentation',
+    },
+    seoTitle: 'Customs Clearance & Documentation Sri Lanka | BGL',
+    seoDescription:
+      'Help preparing and checking import and export documents, and arranging the customs clearance process for cargo moving through Sri Lanka.',
   },
   {
     slug: 'land-transport',
@@ -205,22 +273,30 @@ export const services: Service[] = [
     icon: 'truck',
     title: 'Land transport',
     summary:
-      'Container and cargo haulage between ports, airports, factories and warehouses.',
+      'Container and cargo haulage arranged between ports, airports, factories and warehouses.',
     intro:
-      'The road leg often decides whether a shipment arrives on time. We arrange haulage that connects your premises with ports, airports and warehouses, timed around the rest of the journey.',
+      'The road leg often decides whether a shipment arrives on time. We arrange container and cargo haulage that connects your premises with ports, airports and warehouses, timed around the wider shipment plan.',
     includes: [
-      'Container and loose-cargo haulage',
-      'Collections from suppliers and deliveries to customers',
+      'Arranging container and loose-cargo haulage',
+      'Arranging collections from suppliers and deliveries to customers',
       'Scheduling that links with sea and air bookings',
-      'Coordination of loading and unloading windows',
+      'Planning around loading and unloading windows',
     ],
-    goodFor: ['Port and airport transfers', 'Factory and supplier collections', 'Final-mile delivery to your customer'],
+    goodFor: ['Port and airport transfers', 'Factory and supplier collections', 'Onward delivery to your customer'],
     questions: [
       'Where should the cargo be collected and delivered?',
       'What type and size of vehicle does it need?',
       'Are there site access or timing restrictions?',
     ],
     image: images.truck,
+    cta: {
+      title: 'Need cargo collected or delivered?',
+      body: 'Tell us the pick-up and delivery points, the cargo and any site restrictions. We will plan the road leg around the rest of the journey.',
+      label: 'Discuss a road transfer',
+    },
+    seoTitle: 'Land Transport & Container Haulage Sri Lanka | BGL',
+    seoDescription:
+      'Container and cargo haulage arranged between ports, airports, factories and warehouses, timed around your sea and air bookings.',
   },
   {
     slug: 'warehousing-distribution',
@@ -230,20 +306,28 @@ export const services: Service[] = [
     summary:
       'Storage, handling and onward distribution arranged to suit your supply chain.',
     intro:
-      'Sometimes goods need to wait between legs of their journey, or be split and sent onwards. We arrange storage and distribution that fits your stock flow and delivery schedule.',
+      'Sometimes goods need to wait between legs of their journey, or be split and sent onwards. We arrange warehousing and distribution based on your storage, handling and delivery requirements.',
     includes: [
-      'Short and longer-term storage arrangements',
-      'Receiving, handling and stock checks',
-      'Picking, packing and onward dispatch',
+      'Arranging short and longer-term storage',
+      'Arranging receiving, handling and stock checks',
+      'Arranging picking, packing and onward dispatch',
       'Coordination with inbound and outbound transport',
     ],
     goodFor: ['Stock held between shipments', 'Splitting consignments for several customers', 'Seasonal or project inventory'],
     questions: [
       'How much space, and for how long?',
       'How will the goods arrive, and how will they leave?',
-      'Do they need any storage conditions?',
+      'Are there any handling or storage requirements we should know about?',
     ],
     image: images.warehouse,
+    cta: {
+      title: 'Need somewhere to hold your goods?',
+      body: 'Tell us how much space you need, for how long, and how the goods will move in and out.',
+      label: 'Discuss storage needs',
+    },
+    seoTitle: 'Warehousing & Distribution Sri Lanka | BGL',
+    seoDescription:
+      'Storage, handling and onward distribution arranged around your stock flow and delivery schedule.',
   },
 ];
 
@@ -275,7 +359,8 @@ export const industries: Industry[] = [
     status: 'draft',
     icon: 'leaf',
     title: 'Agricultural exports',
-    summary: 'Produce such as tea, spices and coconut products heading to overseas buyers.',
+    // Product examples (tea, spices, coconut) removed until BGL confirms it has handled them.
+    summary: 'Agricultural produce and processed goods heading to overseas buyers.',
   },
   {
     slug: 'retail-consumer',
@@ -303,7 +388,9 @@ export const industries: Industry[] = [
 export const approach = {
   status: 'draft' as Status,
   title: 'How we work with you',
-  intro: 'Three steps, the same for every shipment, so you always know where things stand.',
+  intro: 'A clear three-step approach to every shipment, so you always know where things stand.',
+  /** One-line version for pages other than Home, which carries the full steps. */
+  summary: 'Our approach is simple: understand the requirement, discuss the options and coordinate the details.',
   steps: [
     {
       title: 'Understand the requirement',
@@ -323,7 +410,7 @@ export const approach = {
 export const home = {
   hero: {
     title: ['Your cargo.', 'Your next opportunity.'],
-    body: 'Barco Global Logistics plans and coordinates freight for importers, exporters and overseas partners. Tell us what you are moving and we will work through the options with you.',
+    body: 'Barco Global Logistics is a Sri Lankan freight forwarder helping importers, exporters and overseas partners plan and coordinate cargo by sea, air and road. Tell us what you are moving, where it needs to go and when it needs to arrive, and we will identify practical options.',
     primaryCta: 'Request a Quote',
     secondaryCta: 'Discuss Your Shipment',
     image: images.crane,
@@ -332,8 +419,8 @@ export const home = {
     status: 'draft' as Status,
     title: 'Every shipment carries more than cargo.',
     body: [
-      'Behind each consignment is a production schedule, a customer waiting at the other end and a business decision. We start by understanding what matters to you, then set out the practical ways to move it: route, mode, timing and paperwork.',
-      'When you have chosen, we coordinate the details with the carriers and partners involved, so you can concentrate on the opportunity the cargo represents.',
+      'Behind each consignment is a production schedule, a customer waiting at the other end and a business decision. We set out the practical ways to move it: route, mode, timing and paperwork.',
+      'Then we manage the details with the carriers and partners involved, so you can concentrate on the opportunity the cargo represents.',
     ],
     link: 'About BGL',
     image: images.portTeam,
@@ -346,8 +433,9 @@ export const home = {
     helpCta: 'Describe your shipment',
   },
   industries: {
-    title: 'Sectors we support',
-    intro: 'Cargo from these sectors shapes much of our work.',
+    // Change to experience-based wording only once BGL confirms work in every listed sector.
+    title: 'Sectors we can support',
+    intro: 'Examples of sectors we can support.',
   },
   network: {
     title: 'Two ways to work with BGL',
@@ -377,6 +465,12 @@ export const about = {
   intro:
     'Barco Global Logistics (Pvt) Ltd is a freight and logistics company. We help businesses plan how their goods move, compare the options and coordinate the details along the way.',
   image: images.officePlanning,
+  /**
+   * "BGL at a glance" proof points. The panel stays hidden while this is
+   * empty. Add only facts BGL has confirmed in writing, e.g. licence number
+   * (with permission to display it), location, memberships, year established.
+   */
+  facts: [] as { label: string; value: string }[],
   sections: [
     {
       title: 'What we do',
@@ -402,15 +496,15 @@ export const about = {
       body: 'Responsive and easy to reach, keeping customers and partners informed at each stage.',
     },
     {
-      title: 'Progressive',
-      body: 'Practical and forward-looking, focused on what comes next for your business.',
+      title: 'Practical',
+      body: 'Focused on workable options and what comes next for your business.',
     },
   ],
 };
 
 export const network = {
   status: 'draft' as Status,
-  title: 'Global network',
+  title: 'Global Network & Partnerships',
   intro:
     'International freight depends on good partners at each end of the journey. We welcome conversations with forwarders and agents who share our way of working.',
   sections: [
@@ -424,7 +518,7 @@ export const network = {
     },
     {
       title: 'What partners can expect',
-      body: 'Prompt, straightforward communication, careful handling of instructions and documents, and a team that treats your customer’s cargo as carefully as our own.',
+      body: 'Prompt, straightforward communication, careful handling of instructions and documents, and a team that treats your customer’s cargo with the same care we bring to every BGL shipment.',
     },
   ],
   customerNote:
@@ -466,7 +560,8 @@ export const privacy = {
     {
       title: 'Your choices',
       body: [
-        'You can ask us to show you, correct or delete the personal information we hold about you by contacting us using the details on our contact page.',
+        // Framed as company practice, not statutory rights. Counsel to confirm before approval.
+        'As a matter of company practice, if you would like to see, correct or delete the personal information we hold about you, contact us using the details on our contact page.',
       ],
     },
   ],

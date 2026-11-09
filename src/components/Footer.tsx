@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { company, contact, navItems, quoteHref, visibleServices } from '@/content/site';
+import { company, contact, isReview, navItems, quoteHref, visibleServices } from '@/content/site';
 import { Lockup } from './Logo';
 import { ButtonLink } from './Button';
 
@@ -83,7 +83,7 @@ export function Footer() {
       <div className="relative border-t border-white/12">
         <div className="container-x flex flex-col gap-2 py-6 text-[0.82rem] text-white/60 md:flex-row md:items-center md:justify-between">
           <p>© {year} {company.legalName}</p>
-          <p>Photography is illustrative.</p>
+          {isReview && <p>Photography is illustrative.</p>}
         </div>
       </div>
     </footer>

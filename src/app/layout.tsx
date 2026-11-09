@@ -10,15 +10,15 @@ import { ReviewBar } from '@/components/ReviewBar';
 import { OrganizationJsonLd } from '@/components/JsonLd';
 import { MotionLayer } from '@/components/Motion';
 import { MotionBoot } from '@/components/MotionBoot';
-import { company, isReview, navItems, quoteHref, siteUrl, visibleServices } from '@/content/site';
+import { company, isReview, navItems, quoteHref, seo, siteUrl, visibleServices } from '@/content/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${company.legalName} | Freight and logistics`,
+    default: seo.home.title,
     template: `%s | ${company.name}`,
   },
-  description: company.description,
+  description: seo.home.description,
   applicationName: company.name,
   openGraph: {
     type: 'website',

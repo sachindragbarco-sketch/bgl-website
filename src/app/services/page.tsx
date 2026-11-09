@@ -2,13 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHero } from '@/components/sections/PageHero';
 import { ServicesGrid } from '@/components/sections/ServicesGrid';
-import { Approach } from '@/components/sections/Approach';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { images, visibleServices } from '@/content/site';
+import { images, seo, visibleServices } from '@/content/site';
 
 export const metadata: Metadata = {
-  title: 'Services',
-  description: 'Ocean freight, air freight, customs documentation, land transport and warehousing, coordinated into one plan for your shipment.',
+  title: { absolute: seo.services.title },
+  description: seo.services.description,
   alternates: { canonical: '/services' },
 };
 
@@ -23,8 +22,11 @@ export default function ServicesPage() {
         image={images.portShip}
       />
       <ServicesGrid services={services} showHeader={false} />
-      <Approach />
-      <FinalCta />
+      <FinalCta
+        title="Not sure where to start?"
+        body="Tell us about the cargo, route and timing and we will identify the relevant services."
+        cta="Describe your shipment"
+      />
     </>
   );
 }

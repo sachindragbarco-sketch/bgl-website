@@ -3,13 +3,13 @@ import { notFound } from 'next/navigation';
 import { PageHero } from '@/components/sections/PageHero';
 import { PartnerRoutes } from '@/components/sections/PartnerRoutes';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { isVisible, network, partnerHref, quoteHref } from '@/content/site';
+import { isVisible, network, partnerHref, quoteHref, seo } from '@/content/site';
 import { ButtonLink } from '@/components/Button';
 import { BlurWords } from '@/components/Motion';
 
 export const metadata: Metadata = {
-  title: 'Global network',
-  description: 'How Barco Global Logistics works with overseas freight-forwarding partners, and how to start a partnership conversation.',
+  title: { absolute: seo.network.title },
+  description: seo.network.description,
   alternates: { canonical: '/global-network' },
 };
 

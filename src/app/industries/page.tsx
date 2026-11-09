@@ -3,11 +3,11 @@ import { notFound } from 'next/navigation';
 import { PageHero } from '@/components/sections/PageHero';
 import { Industries } from '@/components/sections/Industries';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { images, visibleIndustries } from '@/content/site';
+import { images, seo, visibleIndustries } from '@/content/site';
 
 export const metadata: Metadata = {
-  title: 'Industries',
-  description: 'The sectors whose cargo shapes much of Barco Global Logistics’ work.',
+  title: { absolute: seo.industries.title },
+  description: seo.industries.description,
   alternates: { canonical: '/industries' },
 };
 
@@ -18,7 +18,7 @@ export default function IndustriesPage() {
     <>
       <PageHero
         title="Industries"
-        intro="Different goods bring different paperwork, timing and handling questions. These are the sectors we most often plan shipments for."
+        intro="Different goods bring different paperwork, timing and handling questions. These are examples of the sectors we can support."
         image={images.industriesWarehouse}
       />
       <Industries industries={industries} withHeader={false} />

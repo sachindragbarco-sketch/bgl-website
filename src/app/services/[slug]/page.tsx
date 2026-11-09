@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return { title: s.title, description: s.summary, alternates: { canonical: `/services/${s.slug}` } };
+  return { title: { absolute: s.seoTitle }, description: s.seoDescription, alternates: { canonical: `/services/${s.slug}` } };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -97,7 +97,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       )}
-      <FinalCta href={quoteHref(service.slug)} />
+      <FinalCta title={service.cta.title} body={service.cta.body} cta={service.cta.label} href={quoteHref(service.slug)} />
     </>
   );
 }

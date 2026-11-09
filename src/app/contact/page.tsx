@@ -3,12 +3,12 @@ import { Suspense } from 'react';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { RouteDots } from '@/components/Decor';
 import { getDeliveryStatus } from '@/lib/delivery';
-import { contact, visibleServices } from '@/content/site';
+import { contact, seo, visibleServices } from '@/content/site';
 import { BlurWords } from '@/components/Motion';
 
 export const metadata: Metadata = {
-  title: 'Contact and quotes',
-  description: 'Request a quote, ask a question or start a partnership conversation with Barco Global Logistics.',
+  title: { absolute: seo.contact.title },
+  description: seo.contact.description,
   alternates: { canonical: '/contact' },
 };
 

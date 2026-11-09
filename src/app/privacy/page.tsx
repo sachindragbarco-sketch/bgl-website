@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHero } from '@/components/sections/PageHero';
-import { isReview, privacy } from '@/content/site';
+import { isReview, privacy, seo } from '@/content/site';
 import { BlurWords } from '@/components/Motion';
 
 export const metadata: Metadata = {
-  title: 'Privacy notice',
-  description: 'How Barco Global Logistics uses the information you share through this website.',
+  title: { absolute: seo.privacy.title },
+  description: seo.privacy.description,
   alternates: { canonical: '/privacy' },
 };
 
