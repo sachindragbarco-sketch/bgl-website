@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { RouteDots } from '@/components/Decor';
 import { getDeliveryStatus } from '@/lib/delivery';
-import { hasContact, seo, visibleServices } from '@/content/site';
+import { hasContact, privacyVisible, seo, visibleServices } from '@/content/site';
 import { ContactDetails } from '@/components/ContactDetails';
 import { BlurWords } from '@/components/Motion';
 
@@ -73,6 +73,7 @@ export default function ContactPage() {
             <EnquiryForm
               services={services}
               deliveryConfigured={delivery.configured}
+              showPrivacyLink={privacyVisible}
               turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || undefined}
             />
           </Suspense>

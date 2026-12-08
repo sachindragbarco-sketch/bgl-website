@@ -36,8 +36,8 @@ Everything visitors read lives in **`src/content/site.ts`** — copy, services, 
 
 1. Confirm content in `src/content/site.ts` (see checklist).
 2. Set environment variables on the host:
-   - `NEXT_PUBLIC_SITE_MODE=live`
-   - `NEXT_PUBLIC_SITE_URL=https://barcoglobal.com` (or the final domain)
+   - `NEXT_PUBLIC_SITE_MODE` — live by default; set to `review` only for a review build
+   - `NEXT_PUBLIC_SITE_URL` — the final domain, e.g. `https://barco.lk` (defaults to the Vercel production domain)
    - **Delivery — one or both:**
      - Email via Resend: `RESEND_API_KEY`, `ENQUIRY_FROM` (a verified sender on BGL's domain), `ENQUIRY_TO` (comma-separated inboxes)
      - CRM/automation webhook: `ENQUIRY_WEBHOOK_URL` (+ optional `ENQUIRY_WEBHOOK_SECRET`, sent as `X-BGL-Signature`). Receives `{ source, receivedAt, enquiry }` as JSON — works with HubSpot, Zoho, Make, Zapier or n8n.

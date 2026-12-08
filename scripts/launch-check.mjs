@@ -12,7 +12,7 @@ if (existsSync('.env.local')) {
 const src = readFileSync('src/content/site.ts', 'utf8');
 const problems = [];
 
-if (env.NEXT_PUBLIC_SITE_MODE !== 'live') problems.push('NEXT_PUBLIC_SITE_MODE is not "live" (the review bar and draft content would show).');
+if (env.NEXT_PUBLIC_SITE_MODE === 'review') problems.push('NEXT_PUBLIC_SITE_MODE is "review" (the review bar and draft content would show).');
 const email = env.RESEND_API_KEY && env.ENQUIRY_TO && env.ENQUIRY_FROM;
 if (!email && !env.ENQUIRY_WEBHOOK_URL) problems.push('No enquiry delivery configured (set Resend email or ENQUIRY_WEBHOOK_URL).');
 if (!/approved:\s*true/.test(src)) problems.push('Privacy notice not approved (privacy.approved is false).');
@@ -30,7 +30,7 @@ for (const name of ['approach', 'about', 'network']) {
 const intro = src.slice(src.indexOf('intro: {'), src.indexOf('intro: {') + 120);
 if (/status: 'draft'/.test(intro)) problems.push('Home introduction is still draft and will be hidden.');
 const contact = src.slice(src.indexOf('export const contact'), src.indexOf('};', src.indexOf('export const contact')));
-if (!/(phone|email): '[^']+'/.test(contact)) problems.push('No verified phone or email in contact details.');
+if (!/(phones|emails): \[\s*['{]/.test(contact)) problems.push('No verified phone or email in contact details.');
 
 if (problems.length) {
   console.error('\nNot launch-ready:\n' + problems.map((p) => `  • ${p}`).join('\n') + '\n');

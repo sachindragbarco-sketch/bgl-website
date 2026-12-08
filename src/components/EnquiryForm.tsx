@@ -58,10 +58,13 @@ const autoComplete: Partial<Record<FieldName, string>> = {
 export function EnquiryForm({
   services,
   deliveryConfigured,
+  showPrivacyLink = true,
   turnstileSiteKey,
 }: {
   services: Option[];
   deliveryConfigured: boolean;
+  /** False while the privacy notice is hidden on the live site. */
+  showPrivacyLink?: boolean;
   turnstileSiteKey?: string;
 }) {
   const staticPreview = process.env.NEXT_PUBLIC_STATIC_PREVIEW === '1';
@@ -428,11 +431,18 @@ export function EnquiryForm({
             className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-indigo"
           />
           <label htmlFor={id('consent')} className="cursor-pointer text-[0.95rem] text-ink">
-            BGL may use these details to respond to my enquiry, as described in the{' '}
-            <a href="/privacy" className="link-underline font-medium text-blue" target="_blank" rel="noopener">
-              privacy notice<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            .
+            BGL may use these details to respond to my enquiry
+            {showPrivacyLink ? (
+              <>
+                , as described in the{' '}
+                <a href="/privacy" className="link-underline font-medium text-blue" target="_blank" rel="noopener">
+                  privacy notice<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                .
+              </>
+            ) : (
+              '.'
+            )}
           </label>
         </div>
         <Extra f="consent" />

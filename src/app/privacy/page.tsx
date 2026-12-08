@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHero } from '@/components/sections/PageHero';
-import { isReview, privacy, seo } from '@/content/site';
+import { privacy, privacyVisible, seo } from '@/content/site';
 import { BlurWords } from '@/components/Motion';
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   // Live site shows the notice only once BGL has approved the policy text.
-  if (!isReview && !privacy.approved) notFound();
+  if (!privacyVisible) notFound();
   return (
     <>
       <PageHero title={privacy.title} intro={privacy.intro} />

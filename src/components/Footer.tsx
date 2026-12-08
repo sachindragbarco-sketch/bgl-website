@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { company, hasContact, isReview, navItems, quoteHref, visibleServices } from '@/content/site';
+import { company, hasContact, isReview, navItems, privacyVisible, quoteHref, visibleServices } from '@/content/site';
 import { ContactDetails } from './ContactDetails';
 import { Lockup } from './Logo';
 import { ButtonLink } from './Button';
@@ -45,11 +45,13 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/privacy" className="inline-flex min-h-10 items-center text-[0.95rem] text-white/75 hover:text-white">
-                Privacy notice
-              </Link>
-            </li>
+            {privacyVisible && (
+              <li>
+                <Link href="/privacy" className="inline-flex min-h-10 items-center text-[0.95rem] text-white/75 hover:text-white">
+                  Privacy notice
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
 

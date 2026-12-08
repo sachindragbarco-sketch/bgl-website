@@ -187,7 +187,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: 'ocean-freight',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'ship',
     title: 'Ocean freight',
     summary:
@@ -218,7 +218,7 @@ export const services: Service[] = [
   },
   {
     slug: 'air-freight',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'plane',
     title: 'Air freight',
     summary:
@@ -249,7 +249,7 @@ export const services: Service[] = [
   },
   {
     slug: 'customs-clearance',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'documents',
     title: 'Customs clearance and documentation',
     summary:
@@ -280,7 +280,7 @@ export const services: Service[] = [
   },
   {
     slug: 'land-transport',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'truck',
     title: 'Land transport',
     summary:
@@ -311,7 +311,7 @@ export const services: Service[] = [
   },
   {
     slug: 'warehousing-distribution',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'warehouse',
     title: 'Warehousing and distribution',
     summary:
@@ -353,21 +353,21 @@ export type Industry = {
 export const industries: Industry[] = [
   {
     slug: 'apparel-textiles',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'garment',
     title: 'Apparel and textiles',
     summary: 'Fabrics, trims and finished garments moving to and from manufacturing.',
   },
   {
     slug: 'food-beverage',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'food',
     title: 'Food and beverage',
     summary: 'Packaged foods, ingredients and beverages for importers and exporters.',
   },
   {
     slug: 'agriculture-exports',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'leaf',
     title: 'Agricultural exports',
     // Product examples (tea, spices, coconut) removed until BGL confirms it has handled them.
@@ -375,21 +375,21 @@ export const industries: Industry[] = [
   },
   {
     slug: 'retail-consumer',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'retail',
     title: 'Retail and consumer goods',
     summary: 'Stock for shops and online sellers, from supplier to shelf.',
   },
   {
     slug: 'industrial-machinery',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'machinery',
     title: 'Industrial equipment',
     summary: 'Machinery, components and materials for manufacturing and construction.',
   },
   {
     slug: 'automotive-parts',
-    status: 'draft',
+    status: 'confirmed',
     icon: 'gear',
     title: 'Automotive parts',
     summary: 'Spare parts and accessories for distributors and workshops.',
@@ -397,7 +397,7 @@ export const industries: Industry[] = [
 ];
 
 export const approach = {
-  status: 'draft' as Status,
+  status: 'confirmed' as Status,
   title: 'How we work with you',
   intro: 'A clear three-step approach to every shipment, so you always know where things stand.',
   /** One-line version for pages other than Home, which carries the full steps. */
@@ -427,7 +427,7 @@ export const home = {
     image: images.crane,
   },
   intro: {
-    status: 'draft' as Status,
+    status: 'confirmed' as Status,
     title: 'Every shipment carries more than cargo.',
     body: [
       'Behind each consignment is a production schedule, a customer waiting at the other end and a business decision. We set out the practical ways to move it: route, mode, timing and paperwork.',
@@ -471,7 +471,7 @@ export const home = {
 };
 
 export const about = {
-  status: 'draft' as Status,
+  status: 'confirmed' as Status,
   title: 'About BGL',
   intro:
     'Barco Global Logistics (Pvt) Ltd is a freight and logistics company. We help businesses plan how their goods move, compare the options and coordinate the details along the way.',
@@ -514,7 +514,7 @@ export const about = {
 };
 
 export const network = {
-  status: 'draft' as Status,
+  status: 'confirmed' as Status,
   title: 'Global Network & Partnerships',
   intro:
     'International freight depends on good partners at each end of the journey. We welcome conversations with forwarders and agents who share our way of working.',
@@ -582,18 +582,26 @@ export const privacy = {
 /* Visibility helpers                                                   */
 /* ------------------------------------------------------------------ */
 
+/** Live unless a build explicitly asks for the review version. */
 export const siteMode: 'review' | 'live' =
-  process.env.NEXT_PUBLIC_SITE_MODE === 'live' ? 'live' : 'review';
+  process.env.NEXT_PUBLIC_SITE_MODE === 'review' ? 'review' : 'live';
 
 export const isReview = siteMode === 'review';
 
 export const isVisible = (item: { status: Status }) => isReview || item.status === 'confirmed';
 
+/** The privacy page, and every link to it, exists on the live site only once approved. */
+export const privacyVisible = isReview || privacy.approved;
+
 export const visibleServices = () => services.filter(isVisible);
 export const visibleIndustries = () => industries.filter(isVisible);
 export const getService = (slug: string) => visibleServices().find((s) => s.slug === slug);
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://barcoglobal.com').replace(/\/$/, '');
+// Falls back to the Vercel production domain, so canonical URLs are never a placeholder.
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
+).replace(/\/$/, '');
 
 export type NavItem = { href: string; label: string };
 
