@@ -13,10 +13,10 @@ export function Footer() {
     <footer className="on-dark grain relative overflow-hidden bg-indigo-night text-white">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan to-transparent" />
       <div aria-hidden="true" className="bloom bloom-drift -right-40 -top-40 h-[28rem] w-[28rem] bg-blue/30" />
-      <div className="container-x relative grid gap-12 py-16 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-4">
+      <div className="container-x relative grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-12 md:gap-12 md:py-20">
+        <div className="col-span-2 md:col-span-4">
           <Link href="/" aria-label={`${company.legalName}, home`} className="inline-block">
-            <Lockup variant="white-reversed" width={144} />
+            <Lockup variant="white-reversed" width={144} className="h-auto w-28 md:w-36" />
           </Link>
         </div>
 
@@ -55,7 +55,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="md:col-span-3">
+        <div className="col-span-2 md:col-span-3">
           <h2 className="font-display text-base text-white">Get in touch</h2>
           {hasContact() ? (
             <ContactDetails dark className="mt-4 grid gap-5 text-[0.95rem]" />

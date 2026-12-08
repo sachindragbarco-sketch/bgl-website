@@ -34,8 +34,8 @@ export default function ContactPage() {
           <div className="bloom bloom-drift h-80 w-[30rem] bg-blue/10 [animation-delay:-8s]" />
         </div>
       </div>
-      <div className="container-x relative grid gap-14 py-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
-        <div className="lg:col-span-4">
+      <div className="container-x relative grid gap-14 py-12 md:py-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-12 lg:py-20">
+        <div className="lg:col-span-4 lg:col-start-1 lg:row-start-1">
           <h1 className="text-display text-indigo md:text-[clamp(2.2rem,1.4rem+2.6vw,3.3rem)] md:leading-[1.06]"><BlurWords text="Contact and quotes" onLoad /></h1>
           <p className="hero-rise mt-5 text-lead text-slate" style={{ ['--d' as string]: '350ms' }}>
             Tell us what you are planning to move, ask a question, or introduce your company as a partner.
@@ -57,16 +57,17 @@ export default function ContactPage() {
               </li>
             ))}
           </ol>
-
-          {hasContact() && (
-            <div data-reveal="rise" className="mt-12 border-t border-line pt-8">
-              <h2 className="font-display text-[1.12rem] text-ink">Other ways to reach us</h2>
-              <ContactDetails className="mt-5 grid gap-5" />
-            </div>
-          )}
         </div>
 
-        <div id="enquiry" className="hero-rise scroll-mt-44 lg:col-span-8" style={{ ['--d' as string]: '300ms' }}>
+        {/* After the form on phones, under "What happens next" on desktop. */}
+        {hasContact() && (
+          <div data-reveal="rise" className="order-last border-t border-line pt-8 lg:order-none lg:col-span-4 lg:col-start-1 lg:row-start-2">
+            <h2 className="font-display text-[1.12rem] text-ink">Other ways to reach us</h2>
+            <ContactDetails className="mt-5 grid gap-5" />
+          </div>
+        )}
+
+        <div id="enquiry" className="hero-rise scroll-mt-44 lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1" style={{ ['--d' as string]: '300ms' }}>
           <div className="glass rounded-3xl p-6 md:p-10">
           <h2 className="sr-only">Enquiry form</h2>
           <Suspense fallback={null}>

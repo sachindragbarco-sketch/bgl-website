@@ -33,14 +33,14 @@ export function PageHero({
         <div className={image ? 'lg:col-span-6' : 'max-w-3xl'}>
           {crumbs && (
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate">
-              <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <ol className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <li>
-                  <Link href="/" className="link-underline hover:text-indigo">Home</Link>
+                  <Link href="/" className="link-underline relative after:absolute after:-inset-x-1.5 after:-inset-y-3 after:content-[''] hover:text-indigo">Home</Link>
                 </li>
                 {crumbs.map((c) => (
                   <li key={c.href} className="flex items-center gap-2">
                     <span aria-hidden="true" className="text-line">/</span>
-                    <Link href={c.href} className="link-underline hover:text-indigo">{c.label}</Link>
+                    <Link href={c.href} className="link-underline relative after:absolute after:-inset-x-1.5 after:-inset-y-3 after:content-[''] hover:text-indigo">{c.label}</Link>
                   </li>
                 ))}
                 <li className="flex items-center gap-2">

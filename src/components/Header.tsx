@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { NavItem } from '@/content/site';
-import { company } from '@/content/site';
+import { company, contact, telHref } from '@/content/site';
 import { LOCKUP, SYMBOL } from './Logo';
 
 const isActive = (path: string, href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
@@ -298,6 +298,14 @@ export function Header({ items, services, quoteHref, reviewBar }: { items: NavIt
             <Link href={quoteHref} className="mt-8 flex min-h-12 items-center justify-center rounded-md bg-indigo px-5 font-medium text-white">
               Request a Quote
             </Link>
+            {contact.phones[0] && (
+              <a href={telHref(contact.phones[0].number)} className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-md border border-line px-5 font-medium text-indigo">
+                <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+                  <path d="M4.5 3h3l1.5 4-2 1.3a9 9 0 0 0 4.7 4.7L13 11l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A13.5 13.5 0 0 1 3 4.6 1.5 1.5 0 0 1 4.5 3Z" />
+                </svg>
+                Call {contact.phones[0].number}
+              </a>
+            )}
           </nav>
         </div>
       )}
