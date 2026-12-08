@@ -62,20 +62,31 @@ export const seo = {
 };
 
 /**
- * Verified contact details. Leave a value empty until BGL confirms it —
+ * Contact details supplied by BGL. Leave a value empty until BGL confirms it —
  * click-to-call, email and WhatsApp links only appear for filled values.
  */
 export const contact = {
-  phone: '', // e.g. '+94 11 234 5678'
-  email: '', // e.g. 'info@barcoglobal.com'
+  /** Postal address, one line per entry. */
+  address: ['Barco Global Logistics (Pvt) Ltd', 'Parkland #1, 1st Floor', 'No 33, Park Street', 'Colombo 02', 'Sri Lanka'],
+  /** `name` is the person who answers that number, if it is a direct line. */
+  phones: [
+    { number: '+94 777 774918', name: '' },
+    { number: '+94 773 111937', name: 'Sachindra' },
+    { number: '+94 701 550 666', name: 'Lakmal' },
+  ],
+  emails: ['sachindra@barco.lk', 'lakmal@barco.lk'],
   whatsapp: '', // digits only with country code, e.g. '94771234567'
-  address: '', // full postal address, one line
-  hours: '', // e.g. 'Monday to Friday, 8.30am to 5.30pm'
+  hours: '24/7',
   social: {
     linkedin: '',
     facebook: '',
   },
 };
+
+export const hasContact = () =>
+  contact.phones.length > 0 || contact.emails.length > 0 || !!contact.whatsapp || contact.address.length > 0;
+
+export const telHref = (number: string) => `tel:${number.replace(/[^+\d]/g, '')}`;
 
 export type ImageRef = {
   src: string;

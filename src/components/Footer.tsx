@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { company, contact, isReview, navItems, quoteHref, visibleServices } from '@/content/site';
+import { company, hasContact, isReview, navItems, quoteHref, visibleServices } from '@/content/site';
+import { ContactDetails } from './ContactDetails';
 import { Lockup } from './Logo';
 import { ButtonLink } from './Button';
 
@@ -7,7 +8,6 @@ export function Footer() {
   const services = visibleServices();
   const nav = navItems().filter((n) => n.href !== '/services' && n.href !== '/');
   const year = new Date().getFullYear();
-  const hasContact = contact.phone || contact.email || contact.whatsapp || contact.address;
 
   return (
     <footer className="on-dark grain relative overflow-hidden bg-indigo-night text-white">
@@ -55,25 +55,8 @@ export function Footer() {
 
         <div className="md:col-span-3">
           <h2 className="font-display text-base text-white">Get in touch</h2>
-          {hasContact ? (
-            <ul className="mt-4 grid gap-2 text-[0.95rem] text-white/80">
-              {contact.phone && (
-                <li>
-                  <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`} className="link-underline hover:text-white">{contact.phone}</a>
-                </li>
-              )}
-              {contact.email && (
-                <li>
-                  <a href={`mailto:${contact.email}`} className="link-underline hover:text-white">{contact.email}</a>
-                </li>
-              )}
-              {contact.whatsapp && (
-                <li>
-                  <a href={`https://wa.me/${contact.whatsapp}`} className="link-underline hover:text-white" rel="noopener" target="_blank">WhatsApp</a>
-                </li>
-              )}
-              {contact.address && <li className="not-italic">{contact.address}</li>}
-            </ul>
+          {hasContact() ? (
+            <ContactDetails dark className="mt-4 grid gap-5 text-[0.95rem]" />
           ) : (
             <p className="mt-4 text-[0.95rem] text-white/75">Tell us about your shipment or partnership and the team will respond.</p>
           )}

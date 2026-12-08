@@ -10,9 +10,16 @@ export function OrganizationJsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/brand/bgl-lockup-full-colour.png`,
   };
-  if (contact.email) data.email = contact.email;
-  if (contact.phone) data.telephone = contact.phone;
-  if (contact.address) data.address = contact.address;
+  if (contact.emails.length) data.email = contact.emails[0];
+  if (contact.phones.length) data.telephone = contact.phones[0].number;
+  if (contact.address.length) {
+    data.address = {
+      '@type': 'PostalAddress',
+      streetAddress: contact.address.slice(1, 3).join(', '),
+      addressLocality: 'Colombo 02',
+      addressCountry: 'LK',
+    };
+  }
   const sameAs = Object.values(contact.social).filter(Boolean);
   if (sameAs.length) data.sameAs = sameAs;
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;

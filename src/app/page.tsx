@@ -6,6 +6,7 @@ import { Industries } from '@/components/sections/Industries';
 import { PartnerRoutes } from '@/components/sections/PartnerRoutes';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { InsightsPreview } from '@/components/sections/InsightsPreview';
+import { HomeContact } from '@/components/sections/HomeContact';
 import { visibleIndustries, visibleServices } from '@/content/site';
 
 export default function HomePage() {
@@ -19,6 +20,7 @@ export default function HomePage() {
       <PartnerRoutes />
       <InsightsPreview />
       <FinalCta />
+      <HomeContact />
     </>
   );
 }
